@@ -1,77 +1,284 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuarCode - Generatore QR Code</title>
+    <title>Kodari - AI per Programmazione | Nexiquar</title>
+    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<!-- LOADER -->
-<div id="loader" class="loader">
-    <div class="loader-content">
-        <div class="loader-qr">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span class="accent"></span><span></span><span></span>
-            <span></span><span></span><span class="accent"></span><span></span>
-            <span></span><span></span><span></span><span></span>
-        </div>
-        <h2 class="loader-title">Quar<span>Code</span></h2>
-        <div class="loader-bar"><div class="loader-progress"></div></div>
-    </div>
-</div>
-
-<!-- NAV -->
-<nav id="navbar" class="navbar">
-    <div class="nav-wrap">
-        <a href="#/" class="nav-logo" onclick="go('/')">
-            <div class="logo-qr"><span></span><span></span><span></span><span></span><span></span><span class="accent"></span><span></span><span></span><span></span><span></span><span class="accent"></span><span></span><span></span><span></span><span></span><span></span></div>
-            Quar<span>Code</span>
-        </a>
-        <div class="nav-links" id="navLinks">
-            <a href="#/" onclick="go('/')" class="active" data-p="/">Home</a>
-            <a href="#/generator" onclick="go('/generator')" data-p="/generator">Generatore</a>
-            <a href="#/pricing" onclick="go('/pricing')" data-p="/pricing">Prezzi</a>
-            <a href="#/dashboard" onclick="go('/dashboard')" data-p="/dashboard" id="navDash" style="display:none">Dashboard</a>
-        </div>
-        <div class="nav-right">
-            <button class="theme-btn" onclick="toggleTheme()" title="Tema"><i id="themeIcon" class="fas fa-moon"></i></button>
-            <button class="btn-login" id="btnLogin" onclick="go('/auth')">Accedi</button>
-            <button class="btn-user" id="btnUser" style="display:none" onclick="toggleUserMenu()">
-                <div class="avatar" id="avatarEl">U</div>
-                <span id="nameEl">Utente</span>
-                <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="user-dropdown" id="userDrop">
-                <a onclick="go('/dashboard')"><i class="fas fa-th-large"></i> Dashboard</a>
-                <a onclick="go('/settings')"><i class="fas fa-cog"></i> Impostazioni</a>
-                <hr>
-                <a onclick="logout()" class="logout-a"><i class="fas fa-sign-out-alt"></i> Esci</a>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">Kodari</span>
+                <span class="logo-badge">by Nexiquar</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">Come Funziona</a>
+                <a href="#download">Download</a>
             </div>
-            <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+            <a href="#download" class="nav-cta">Scarica Ora</a>
         </div>
-    </div>
-</nav>
+    </nav>
 
-<!-- APP -->
-<main id="app"></main>
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="grid-overlay"></div>
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+            <div class="glow glow-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Nexiquar &mdash; AI per Programmatori
+            </div>
+            <h1 class="hero-title">
+                Scrivi codice dal terminale.<br>
+                <span class="gradient-text">Visualizzalo in tempo reale.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Kodari e' l'AI progettata per la programmazione che trasforma il tuo terminale
+                in un'interfaccia grafica potente. Modifica i file, visualizza i risultati
+                e scrivi codice senza mai aprire un editor.
+            </p>
+            <div class="hero-actions">
+                <a href="#download" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Scarica Kodari
+                </a>
+                <a href="#how-it-works" class="btn btn-secondary">
+                    Scopri di piu'
+                </a>
+            </div>
+            <div class="hero-platforms">
+                <span class="platform">Linux</span>
+                <span class="platform">macOS</span>
+                <span class="platform">Windows</span>
+            </div>
+        </div>
+    </header>
 
-<!-- TOAST -->
-<div id="toasts" class="toasts"></div>
+    <section class="terminal-preview" id="preview">
+        <div class="container">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="terminal-title">kodari &mdash; ~/progetto</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="prompt">$</span>
+                        <span class="command">kodari start</span>
+                    </div>
+                    <div class="terminal-line output">
+                        <span class="text-green">&#10003;</span> Kodari AI inizializzato...
+                    </div>
+                    <div class="terminal-line output">
+                        <span class="text-green">&#10003;</span> Server GUI attivo su <span class="text-cyan">localhost:3000</span>
+                    </div>
+                    <div class="terminal-line output">
+                        <span class="text-green">&#10003;</span> File monitorati: <span class="text-yellow">src/**/*.js</span>
+                    </div>
+                    <div class="terminal-line">&nbsp;</div>
+                    <div class="terminal-line">
+                        <span class="prompt">$</span>
+                        <span class="command">kodari edit App.js --ai "aggiungi un bottone con stile glassmorphism"</span>
+                    </div>
+                    <div class="terminal-line output">
+                        <span class="text-purple">&#9670;</span> AI sta analizzando <span class="text-cyan">App.js</span>...
+                    </div>
+                    <div class="terminal-line output">
+                        <span class="text-green">&#10003;</span> File modificato. <span class="text-cyan">localhost:3000</span> aggiornato in tempo reale.
+                    </div>
+                    <div class="terminal-line">&nbsp;</div>
+                    <div class="terminal-line">
+                        <span class="prompt">$</span>
+                        <span class="command typing" id="typing-cmd">_</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- MODAL -->
-<div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
-    <div class="modal" onclick="event.stopPropagation()" id="modalBox"></div>
-</div>
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">Tutto cio' che serve, <span class="gradient-text">niente che non serva.</span></h2>
+                <p class="section-subtitle">Kodari unisce il potere del terminale con un'interfaccia grafica moderna, guidata da intelligenza artificiale.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon icon-terminal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    </div>
+                    <h3>Terminale Potente</h3>
+                    <p>Tutto parte dal terminale. Crea, modifica e gestisci i tuoi file con comandi semplici e naturali.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-gui">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>GUI su localhost</h3>
+                    <p>Visualizza i risultati in un'interfaccia grafica moderna direttamente nel browser, aggiornata in tempo reale.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-ai">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="12" cy="15" r="2"/></svg>
+                    </div>
+                    <h3>AI Intelligente</h3>
+                    <p>L'AI di Kodari capisce il tuo progetto e genera codice che si integra perfettamente con la tua codebase.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-files">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>Modifica File</h3>
+                    <p>Modifica qualsiasi file direttamente dal terminale. L'AI applica le modifiche in modo sicuro e preciso.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-realtime">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3>Tempo Reale</h3>
+                    <p>Modifiche istantanee: salvi nel terminale, vedi il risultato nella GUI senza ricaricare nulla.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-secure">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Sicuro e Locale</h3>
+                    <p>Tutto gira sulla tua macchina. Nessun dato inviato a server esterni. Il tuo codice resta tuo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<script src="db.js"></script>
-<script src="pricing.js"></script>
-<script src="script.js"></script>
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Come Funziona</span>
+                <h2 class="section-title">Tre passi, <span class="gradient-text">zero complicazioni.</span></h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Installa Kodari</h3>
+                        <p>Scarica il client per il tuo sistema operativo e installalo con un singolo comando. Zero dipendenze, zero configurazioni.</p>
+                        <div class="code-block">
+                            <span class="code-prompt">$</span> <span class="code-text">curl -fsSL https://kodari.nexiquar.it/install | sh</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Avvia il tuo progetto</h3>
+                        <p>Naviga nella cartella del tuo progetto e lancia Kodari. La GUI si aprira' automaticamente nel browser.</p>
+                        <div class="code-block">
+                            <span class="code-prompt">$</span> <span class="code-text">cd ~/mio-progetto && kodari start</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Lascia fare all'AI</h3>
+                        <p>Dai istruzioni in linguaggio naturale dall'terminal e guarda l'AI modificare il codice e aggiornare la GUI in tempo reale.</p>
+                        <div class="code-block">
+                            <span class="code-prompt">$</span> <span class="code-text">kodari edit --ai "aggiungi autenticazione con OAuth2"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="download" id="download">
+        <div class="container">
+            <div class="download-card">
+                <div class="download-glow"></div>
+                <div class="section-header">
+                    <span class="section-tag">Download</span>
+                    <h2 class="section-title">Inizia subito con <span class="gradient-text">Kodari</span></h2>
+                    <p class="section-subtitle">Scegli il tuo sistema operativo e scarica l'ultima versione.</p>
+                </div>
+                <div class="download-buttons">
+                    <a href="#" class="download-btn" data-os="linux">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-3 13.33V17h6v-1.67A7 7 0 0 0 12 2z"/></svg>
+                        <div class="download-info">
+                            <span class="download-os">Linux</span>
+                            <span class="download-file">kodari-linux-x64.tar.gz</span>
+                        </div>
+                    </a>
+                    <a href="#" class="download-btn" data-os="macos">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83"/></svg>
+                        <div class="download-info">
+                            <span class="download-os">macOS</span>
+                            <span class="download-file">kodari-macos-arm64.dmg</span>
+                        </div>
+                    </a>
+                    <a href="#" class="download-btn" data-os="windows">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg>
+                        <div class="download-info">
+                            <span class="download-os">Windows</span>
+                            <span class="download-file">kodari-windows-x64.exe</span>
+                        </div>
+                    </a>
+                </div>
+                <p class="download-version">Versione 1.0.0 &mdash; Rilasciato Settembre 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">Kodari</span>
+                </a>
+                <p class="footer-tagline">AI per programmazione, progettata da Nexiquar.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Prodotto</h4>
+                    <a href="#features">Features</a>
+                    <a href="#download">Download</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Risorse</h4>
+                    <a href="#">Documentazione</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Supporto</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Nexiquar</h4>
+                    <a href="#">Chi Siamo</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contatti</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Nexiquar. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
